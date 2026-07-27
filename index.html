@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة جرعات وتكاليف الدواجن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@300;400;500;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#13241E;
+    --petrol:#0E3B3A;
+    --petrol-2:#134f4d;
+    --yolk:#E29A12;
+    --yolk-soft:#F3CE73;
+    --paper:#F1F1EA;
+    --paper-2:#E8E9DF;
+    --card:#FBFBF6;
+    --line:rgba(19,36,30,.16);
+    --good:#2f7d54;
+    --shadow:0 10px 30px rgba(14,59,58,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Tajawal',system-ui,sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+  header{
+    background:
+      radial-gradient(900px 400px at 90% -20%, rgba(226,154,18,.18), transparent 60%),
+      linear-gradient(160deg,var(--petrol),#0b302f);
+    color:#F4F3EC;padding:38px 0 34px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;letter-spacing:.16em;font-size:11px;
+    text-transform:uppercase;color:var(--yolk-soft);display:inline-flex;gap:9px;align-items:center;
+    border:1px solid rgba(243,206,115,.35);padding:5px 13px;border-radius:100px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--yolk);box-shadow:0 0 0 4px rgba(226,154,18,.25)}
+  header h1{font-family:'Reem Kufi';font-weight:700;font-size:clamp(1.9rem,4.5vw,2.9rem);margin:16px 0 8px;line-height:1.2}
+  header p{color:#D5DED6;max-width:60ch;font-weight:300}
+
+  .grid{display:grid;grid-template-columns:1.35fr 1fr;gap:26px;padding:34px 0 60px;align-items:start}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow)}
+  .panel h2{font-family:'Reem Kufi';font-size:1.15rem;color:var(--petrol-2);margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  .panel h2 .n{
+    width:26px;height:26px;border-radius:8px;background:var(--yolk);color:#3a2a02;
+    display:grid;place-items:center;font-size:.85rem;font-weight:700;font-family:'IBM Plex Mono';box-shadow:2px 2px 0 var(--petrol)
+  }
+  .hint{font-size:.82rem;color:#5c6a60;margin:2px 0 18px 36px}
+
+  .field{margin-bottom:16px}
+  .field > label{display:block;font-weight:700;font-size:.9rem;margin-bottom:7px;color:var(--ink)}
+  .field .u{color:var(--sage,#6f927f);font-weight:400;font-size:.8rem}
+  input[type=number],input[type=text],select{
+    width:100%;font-family:'Tajawal';font-size:1rem;padding:11px 13px;
+    border:1.5px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);
+    transition:.15s;
+  }
+  input:focus,select:focus{outline:none;border-color:var(--yolk);box-shadow:0 0 0 3px rgba(226,154,18,.18)}
+  .row{display:flex;gap:10px}
+  .row > *{flex:1}
+  .row .grow2{flex:2}
+
+  /* segmented toggle */
+  .seg{display:flex;background:var(--paper-2);border-radius:12px;padding:4px;gap:4px}
+  .seg button{
+    flex:1;border:none;background:transparent;font-family:'Tajawal';font-weight:700;font-size:.86rem;
+    padding:9px 6px;border-radius:9px;cursor:pointer;color:#4b5a50;transition:.15s
+  }
+  .seg button.active{background:var(--petrol);color:#fff;box-shadow:var(--shadow)}
+
+  .unit-select{max-width:96px;flex:0 0 96px}
+
+  .presets{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+  .presets button{
+    font-family:'Tajawal';font-size:.8rem;font-weight:500;cursor:pointer;
+    background:#fff;border:1.5px solid var(--line);border-radius:100px;padding:5px 12px;color:var(--petrol-2);transition:.15s
+  }
+  .presets button:hover{border-color:var(--yolk);background:#fff8ea}
+
+  .est-btn{
+    margin-top:7px;font-family:'Tajawal';font-size:.82rem;font-weight:700;cursor:pointer;
+    background:var(--paper-2);border:1px solid var(--line);border-radius:9px;padding:8px 12px;color:var(--petrol-2)
+  }
+  .est-btn:hover{background:#e0e6dd}
+
+  .hide{display:none}
+
+  /* Results */
+  .results{position:sticky;top:20px}
+  .results h2{color:#fff;margin-bottom:18px}
+  .results.panel{background:linear-gradient(165deg,#12403f,#0c2d2c);border:none;color:#EAF0EA}
+  .res-cost{
+    background:linear-gradient(135deg,var(--yolk),#c9820c);color:#2a1f04;border-radius:16px;
+    padding:20px 22px;margin-bottom:18px;
+  }
+  .res-cost .k{font-family:'IBM Plex Mono';font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+  .res-cost .big{font-family:'Reem Kufi';font-size:2.5rem;line-height:1.1;margin:4px 0;font-weight:700}
+  .res-cost .sub{font-size:.9rem;font-weight:500}
+
+  .res-list{display:grid;gap:2px}
+  .res-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 2px;border-bottom:1px dashed rgba(255,255,255,.14)}
+  .res-row:last-child{border-bottom:none}
+  .res-row .lbl{font-size:.9rem;color:#BFCcC0}
+  .res-row .val{font-family:'IBM Plex Mono';font-weight:600;font-size:1.05rem;color:#fff;white-space:nowrap}
+  .res-row .val em{font-style:normal;color:var(--yolk-soft);font-size:.78rem;margin-inline-start:3px}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .mini{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:13px 14px}
+  .mini .k{font-size:.75rem;color:#AEBCB0}
+  .mini .v{font-family:'IBM Plex Mono';font-size:1.15rem;color:#fff;font-weight:600;margin-top:2px}
+
+  .disclaimer{
+    background:#fff4dd;border:1px solid var(--yolk-soft);color:#6b4e0f;
+    border-radius:14px;padding:15px 18px;font-size:.86rem;margin-top:22px
+  }
+  .footnote{color:#7d8c81;font-size:.8rem;text-align:center;padding:0 0 40px}
+
+  .drugname{margin-top:10px;font-size:.85rem;color:#5c6a60}
+  input.warn{border-color:#d98b8b;background:#fff6f6}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>أداة بيطرية · حساب تلقائي</span>
+    <h1>حاسبة جرعات وتكاليف الدواجن</h1>
+    <p>احسب الكمية المطلوبة من المادة الفعّالة ومن المستحضر التجاري وتكلفة العلاج للقطيع كاملاً — سواء حسب وزن الجسم أو حسب ماء الشرب. كل الحقول تتحدّث النتيجة فوراً.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="grid">
+
+    <!-- ============ INPUTS ============ -->
+    <div>
+      <div class="panel" style="margin-bottom:22px">
+        <h2><span class="n">١</span> بيانات القطيع</h2>
+        <p class="hint">عدد الطيور ومتوسط الوزن ومدة العلاج.</p>
+
+        <div class="field">
+          <label>عدد الطيور</label>
+          <input type="number" id="birds" min="1" step="1" value="10000" placeholder="مثال: 10000">
+        </div>
+
+        <div class="field">
+          <label>متوسط وزن الطائر</label>
+          <div class="row">
+            <input class="grow2" type="number" id="weight" min="0" step="any" value="1.8" placeholder="الوزن">
+            <select id="weightUnit" class="unit-select">
+              <option value="kg" selected>كجم</option>
+              <option value="g">جم</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>مدة العلاج <span class="u">(بالأيام)</span></label>
+          <input type="number" id="days" min="1" step="1" value="5" placeholder="مثال: 5">
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:22px">
+        <h2><span class="n">٢</span> الجرعة وطريقة الحساب</h2>
+        <p class="hint">اختر أساس الجرعة، ثم أدخل قيمتها.</p>
+
+        <div class="field">
+          <div class="seg" id="method">
+            <button data-m="weight" class="active">حسب وزن الجسم (مجم/كجم/يوم)</button>
+            <button data-m="water">حسب ماء الشرب (مجم/لتر)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label id="doseLabel">الجرعة <span class="u">(مجم / كجم وزن حي / يوم)</span></label>
+          <input type="number" id="dose" min="0" step="any" value="15" placeholder="قيمة الجرعة">
+          <div class="presets" id="presets"></div>
+          <div class="drugname" id="drugName"></div>
+        </div>
+
+        <div class="field hide" id="waterField">
+          <label>استهلاك الماء اليومي للقطيع <span class="u">(لتر / يوم)</span></label>
+          <input type="number" id="water" min="0" step="any" value="" placeholder="أدخل الكمية أو قدّرها تلقائياً">
+          <button class="est-btn" id="estWater" type="button">↻ تقدير تلقائي حسب الوزن (≈ 0.2 لتر/كجم)</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2><span class="n">٣</span> المستحضر والتكلفة</h2>
+        <p class="hint">تركيز المادة الفعّالة في المنتج وسعره.</p>
+
+        <div class="field">
+          <label>شكل المستحضر</label>
+          <div class="seg" id="form">
+            <button data-f="powder" class="active">مسحوق (جم)</button>
+            <button data-f="liquid">سائل (مل)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>تركيز المادة الفعّالة</label>
+          <div class="row">
+            <input class="grow2" type="number" id="conc" min="0" step="any" value="500" placeholder="التركيز">
+            <select id="concUnit" class="unit-select">
+              <option value="mgg" selected>مجم/وحدة</option>
+              <option value="pct">%</option>
+            </select>
+          </div>
+          <p class="hint" style="margin:6px 0 0 0" id="concHint">مثال: مسحوق 50% = 500 مجم لكل جم.</p>
+        </div>
+
+        <div class="field">
+          <label>سعر العبوة <span class="u">وحجمها</span></label>
+          <div class="row">
+            <input type="number" id="packPrice" min="0" step="any" value="450" placeholder="السعر">
+            <input type="number" id="packSize" min="0" step="any" value="1" placeholder="الحجم">
+            <select id="packUnit" class="unit-select"><option id="packUnitOpt" value="kg">كجم</option></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>رمز العملة</label>
+          <input type="text" id="currency" value="ج.م" maxlength="8" style="max-width:130px">
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ RESULTS ============ -->
+    <div>
+      <div class="panel results">
+        <h2>📋 النتيجة</h2>
+
+        <div class="res-cost">
+          <div class="k">إجمالي تكلفة العلاج</div>
+          <div class="big" id="rTotalCost">—</div>
+          <div class="sub" id="rCostPerBird">—</div>
+        </div>
+
+        <div class="res-list">
+          <div class="res-row"><span class="lbl">إجمالي الوزن الحي للقطيع</span><span class="val" id="rTotalWeight">—</span></div>
+          <div class="res-row"><span class="lbl">المادة الفعّالة المطلوبة يومياً</span><span class="val" id="rActiveDay">—</span></div>
+          <div class="res-row"><span class="lbl">إجمالي المادة الفعّالة (كل المدة)</span><span class="val" id="rActiveTotal">—</span></div>
+          <div class="res-row"><span class="lbl">كمية المستحضر يومياً</span><span class="val" id="rProdDay">—</span></div>
+          <div class="res-row"><span class="lbl">إجمالي المستحضر المطلوب</span><span class="val" id="rProdTotal">—</span></div>
+        </div>
+
+        <div class="split">
+          <div class="mini"><div class="k">التكلفة اليومية</div><div class="v" id="rCostPerDay">—</div></div>
+          <div class="mini"><div class="k">تكلفة الطائر الواحد</div><div class="v" id="rCostBird2">—</div></div>
+        </div>
+
+        <div class="disclaimer">
+          <strong>تنويه مهم:</strong> النتائج حسابية استرشادية فقط. الجرعات المعروضة كأمثلة قابلة للتعديل، ويجب دائماً الالتزام بنشرة المنتج وتوصية الطبيب البيطري، ومراعاة <strong>فترة السحب</strong> قبل التسويق.
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <p class="footnote">حاسبة الدواجن · حساب تلقائي للجرعات والتكلفة · أداة تعليمية</p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var state = { method:"weight", form:"powder" };
+
+  // جرعات استرشادية شائعة (مجم/كجم وزن حي/يوم) — للتعبئة السريعة فقط
+  var presetDrugs = [
+    {n:"أموكسيسيلين", d:15},
+    {n:"إنروفلوكساسين", d:10},
+    {n:"دوكسيسيكلين", d:15},
+    {n:"أوكسي تتراسيكلين", d:30},
+    {n:"تايلوسين", d:20},
+    {n:"تيلميكوزين", d:20},
+    {n:"فلورفينيكول", d:20},
+    {n:"سلفاديميدين", d:100}
+  ];
+
+  // بناء أزرار الأدوية
+  var pWrap = $("presets");
+  presetDrugs.forEach(function(drug){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = drug.n;
+    b.addEventListener("click", function(){
+      $("dose").value = drug.d;
+      // الأدوية المدرجة كلها على أساس وزن الجسم
+      setMethod("weight");
+      $("drugName").textContent = "◈ " + drug.n + " — قيمة استرشادية (" + drug.d + " مجم/كجم/يوم). تحقّق من نشرة المنتج.";
+      calc();
+    });
+    pWrap.appendChild(b);
+  });
+
+  // تبديل طريقة الحساب
+  function setMethod(m){
+    state.method = m;
+    Array.prototype.forEach.call(document.querySelectorAll('#method button'), function(btn){
+      btn.classList.toggle('active', btn.getAttribute('data-m') === m);
+    });
+    if(m === "water"){
+      $("waterField").classList.remove("hide");
+      $("doseLabel").innerHTML = 'الجرعة <span class="u">(مجم / لتر ماء)</span>';
+    } else {
+      $("waterField").classList.add("hide");
+      $("doseLabel").innerHTML = 'الجرعة <span class="u">(مجم / كجم وزن حي / يوم)</span>';
+    }
+  }
+  document.querySelectorAll('#method button').forEach(function(btn){
+    btn.addEventListener('click', function(){ setMethod(btn.getAttribute('data-m')); calc(); });
+  });
+
+  // تبديل شكل المستحضر (مسحوق/سائل)
+  document.querySelectorAll('#form button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      state.form = btn.getAttribute('data-f');
+      document.querySelectorAll('#form button').forEach(function(b){
+        b.classList.toggle('active', b.getAttribute('data-f') === state.form);
+      });
+      var isPowder = state.form === "powder";
+      $("packUnitOpt").value = isPowder ? "kg" : "L";
+      $("packUnitOpt").textContent = isPowder ? "كجم" : "لتر";
+      $("concHint").textContent = isPowder
+        ? "مثال: مسحوق 50% = 500 مجم لكل جم."
+        : "مثال: محلول 10% = 100 مجم لكل مل.";
+      calc();
+    });
+  });
+
+  // تقدير الماء تلقائياً
+  $("estWater").addEventListener("click", function(){
+    var tw = totalWeightKg();
+    if(tw > 0){
+      // تقدير تقريبي ~ 0.2 لتر لكل كجم وزن حي يومياً
+      $("water").value = round(tw * 0.2, 1);
+      calc();
+    }
+  });
+
+  // تحديث لاحقة وحدة التركيز
+  $("concUnit").addEventListener("change", calc);
+
+  function totalWeightKg(){
+    var b = num($("birds").value);
+    var w = num($("weight").value);
+    if($("weightUnit").value === "g") w = w / 1000;
+    return b * w;
+  }
+
+  function num(v){ v = parseFloat(v); return (isFinite(v) && v > 0) ? v : 0; }
+  function round(v, d){ var f = Math.pow(10, d==null?2:d); return Math.round(v*f)/f; }
+
+  function fmt(v, d){
+    if(!isFinite(v)) return "—";
+    return v.toLocaleString('ar-EG', {minimumFractionDigits:0, maximumFractionDigits:(d==null?2:d)});
+  }
+
+  // تنسيق كمية بوحدة مناسبة (جم ↔ كجم أو مجم ↔ جم)
+  function smartMass(grams){
+    if(grams >= 1000) return {v:fmt(grams/1000, 2), u:(state.form==="powder"?"كجم":"لتر")};
+    if(grams >= 1)    return {v:fmt(grams, 1), u:(state.form==="powder"?"جم":"مل")};
+    return {v:fmt(grams*1000, 0), u:(state.form==="powder"?"مجم":"مل×10⁻³")};
+  }
+  function smartActive(mg){
+    if(mg >= 1e6) return {v:fmt(mg/1e6, 3), u:"كجم"};
+    if(mg >= 1000) return {v:fmt(mg/1000, 2), u:"جم"};
+    return {v:fmt(mg, 0), u:"مجم"};
+  }
+
+  function concMgPerUnit(){
+    var c = num($("conc").value);
+    // % → مجم لكل جم/مل  (1% = 10 مجم/جم)
+    if($("concUnit").value === "pct") c = c * 10;
+    return c; // مجم لكل جم (مسحوق) أو مجم لكل مل (سائل)
+  }
+
+  function calc(){
+    var days = num($("days").value);
+    var dose = num($("dose").value);
+    var birds = num($("birds").value);
+    var twKg = totalWeightKg();
+    var cur = ($("currency").value || "").trim();
+
+    // المادة الفعّالة اليومية (مجم)
+    var activeDayMg = 0;
+    if(state.method === "weight"){
+      activeDayMg = dose * twKg;              // مجم/كجم × كجم
+    } else {
+      var waterL = num($("water").value);
+      activeDayMg = dose * waterL;            // مجم/لتر × لتر
+    }
+    var activeTotalMg = activeDayMg * days;
+
+    // كمية المستحضر (جم أو مل)
+    var conc = concMgPerUnit();               // مجم لكل جم/مل
+    var prodDayG   = conc > 0 ? activeDayMg / conc : 0;
+    var prodTotalG = conc > 0 ? activeTotalMg / conc : 0;
+
+    // التكلفة
+    var packPrice = num($("packPrice").value);
+    var packSize  = num($("packSize").value); // كجم أو لتر
+    var pricePerG = packSize > 0 ? packPrice / (packSize * 1000) : 0; // سعر الجم/المل
+    var totalCost   = prodTotalG * pricePerG;
+    var costPerBird = birds > 0 ? totalCost / birds : 0;
+    var costPerDay  = days > 0 ? totalCost / days : 0;
+
+    // عرض النتائج
+    $("rTotalWeight").innerHTML = twKg>0 ? fmt(twKg,1) + ' <em>كجم</em>' : "—";
+
+    var aD = smartActive(activeDayMg), aT = smartActive(activeTotalMg);
+    $("rActiveDay").innerHTML   = activeDayMg>0   ? aD.v + ' <em>'+aD.u+'</em>' : "—";
+    $("rActiveTotal").innerHTML = activeTotalMg>0 ? aT.v + ' <em>'+aT.u+'</em>' : "—";
+
+    var pD = smartMass(prodDayG), pT = smartMass(prodTotalG);
+    $("rProdDay").innerHTML   = prodDayG>0   ? pD.v + ' <em>'+pD.u+'</em>' : "—";
+    $("rProdTotal").innerHTML = prodTotalG>0 ? pT.v + ' <em>'+pT.u+'</em>' : "—";
+
+    $("rTotalCost").textContent   = totalCost>0 ? fmt(totalCost,2) + " " + cur : "—";
+    $("rCostPerBird").textContent = costPerBird>0 ? "≈ " + fmt(costPerBird,3) + " " + cur + " / للطائر" : "—";
+    $("rCostPerDay").textContent  = costPerDay>0 ? fmt(costPerDay,2) + " " + cur : "—";
+    $("rCostBird2").textContent   = costPerBird>0 ? fmt(costPerBird,3) + " " + cur : "—";
+
+    // تلميح لماء الشرب غير المُدخل
+    var wf = $("water");
+    if(state.method === "water" && num(wf.value)===0){
+      wf.classList.add("warn");
+    } else {
+      wf.classList.remove("warn");
+    }
+  }
+
+  // ربط كل الحقول بإعادة الحساب
+  ["birds","weight","weightUnit","days","dose","water","conc","concUnit","packPrice","packSize","currency"]
+    .forEach(function(id){
+      var el = $(id);
+      el.addEventListener("input", calc);
+      el.addEventListener("change", calc);
+    });
+
+  calc();
+})();
+</script>
+</body>
+</html>

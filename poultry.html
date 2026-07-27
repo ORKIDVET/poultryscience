@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الجديد في الدواجن — الأبحاث والطب البيطري</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@300;400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#13241E;
+    --petrol:#0E3B3A;
+    --petrol-2:#134f4d;
+    --yolk:#E29A12;
+    --yolk-soft:#F3CE73;
+    --paper:#F1F1EA;
+    --paper-2:#E8E9DF;
+    --sage:#6f927f;
+    --line:rgba(19,36,30,.14);
+    --card:#FBFBF6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Tajawal',system-ui,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.75;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* ---------- Hero ---------- */
+  header.hero{
+    background:
+      radial-gradient(1200px 500px at 85% -10%, rgba(226,154,18,.16), transparent 60%),
+      linear-gradient(160deg,var(--petrol) 0%, #0b302f 100%);
+    color:#F4F3EC;
+    padding:64px 0 72px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::after{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,.05) 1px, transparent 0);
+    background-size:22px 22px;pointer-events:none;
+  }
+  .hero .wrap{position:relative;z-index:2}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    letter-spacing:.18em;font-size:12px;text-transform:uppercase;
+    color:var(--yolk-soft);display:inline-flex;align-items:center;gap:10px;
+    border:1px solid rgba(243,206,115,.35);padding:6px 14px;border-radius:100px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--yolk);box-shadow:0 0 0 4px rgba(226,154,18,.25)}
+  h1{
+    font-family:'Reem Kufi',sans-serif;font-weight:700;
+    font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.12;
+    margin:26px 0 20px;letter-spacing:-.5px;
+  }
+  h1 .accent{color:var(--yolk-soft)}
+  .lead{font-size:clamp(1.05rem,2.2vw,1.28rem);max-width:60ch;color:#DFE4DC;font-weight:300}
+
+  .stats{
+    display:flex;flex-wrap:wrap;gap:14px;margin-top:40px;
+  }
+  .stat{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    border-radius:16px;padding:16px 22px;backdrop-filter:blur(4px);flex:1;min-width:150px;
+  }
+  .stat b{font-family:'Reem Kufi';font-size:1.9rem;display:block;color:#fff;line-height:1.1}
+  .stat span{font-size:.85rem;color:#C9D2CA}
+
+  /* ---------- Section index ---------- */
+  main{padding:70px 0 40px}
+  .intro{
+    font-size:1.15rem;max-width:70ch;margin:0 auto 60px;color:#2c3d34;
+    border-inline-start:4px solid var(--yolk);padding-inline-start:22px;
+  }
+
+  .entry{
+    display:grid;grid-template-columns:96px 1fr;gap:28px;
+    padding:44px 0;border-top:1px solid var(--line);
+    align-items:start;
+  }
+  .entry:first-of-type{border-top:none}
+  .idx{
+    font-family:'Reem Kufi';font-size:2.6rem;color:var(--petrol);
+    line-height:1;position:sticky;top:24px;
+  }
+  .idx small{display:block;font-family:'IBM Plex Mono';font-size:.62rem;letter-spacing:.15em;color:var(--sage);margin-top:8px;text-transform:uppercase}
+  .tag{
+    display:inline-block;font-size:.78rem;font-weight:700;
+    background:var(--paper-2);color:var(--petrol-2);
+    padding:4px 12px;border-radius:100px;margin-bottom:14px;
+  }
+  .entry h2{
+    font-family:'Reem Kufi';font-weight:600;font-size:clamp(1.5rem,3vw,2rem);
+    color:var(--ink);margin-bottom:14px;line-height:1.3;
+  }
+  .entry p{margin-bottom:14px;color:#33443b}
+  .entry p strong{color:var(--petrol-2);font-weight:700}
+
+  .points{list-style:none;margin:18px 0 4px;display:grid;gap:10px}
+  .points li{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;font-size:.97rem;position:relative;padding-inline-start:44px;
+  }
+  .points li::before{
+    content:"";position:absolute;inset-inline-start:16px;top:20px;
+    width:14px;height:14px;border-radius:3px;
+    background:var(--yolk);box-shadow:2px 2px 0 var(--petrol);
+  }
+
+  .callout{
+    background:linear-gradient(135deg,#12403f,#0d3130);color:#EAF0EA;
+    border-radius:18px;padding:26px 28px;margin:16px 0;
+  }
+  .callout .k{font-family:'IBM Plex Mono';font-size:.72rem;letter-spacing:.15em;color:var(--yolk-soft);text-transform:uppercase}
+  .callout p{color:#DDE6DD;margin:8px 0 0}
+
+  /* ---------- References ---------- */
+  .refs{background:var(--petrol);color:#E9EEE8;padding:56px 0 64px;margin-top:40px}
+  .refs h3{font-family:'Reem Kufi';font-size:1.6rem;margin-bottom:8px;color:#fff}
+  .refs .sub{color:#B9C6BC;margin-bottom:28px;font-size:.95rem}
+  .refgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .refgrid a{
+    display:block;color:#EAF0EA;text-decoration:none;background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 16px;
+    font-size:.88rem;transition:.2s;
+  }
+  .refgrid a:hover{background:rgba(226,154,18,.15);border-color:var(--yolk)}
+  .refgrid a b{display:block;font-weight:700;margin-bottom:3px;color:#fff}
+  .refgrid a span{color:#9FB0A2;font-family:'IBM Plex Mono';font-size:.72rem}
+
+  footer{background:#0b2726;color:#8DA093;text-align:center;padding:28px 24px;font-size:.82rem}
+  .disclaimer{
+    max-width:75ch;margin:0 auto;background:#fff4dd;border:1px solid var(--yolk-soft);
+    color:#6b4e0f;border-radius:14px;padding:16px 20px;font-size:.9rem;margin-top:34px;
+  }
+
+  @media(max-width:640px){
+    .entry{grid-template-columns:1fr;gap:6px}
+    .idx{position:static;font-size:2rem;display:flex;align-items:baseline;gap:12px}
+    .idx small{margin-top:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>مرصد علمي · تحديث منتصف 2026</span>
+    <h1>الجديد في الدواجن<br><span class="accent">على مستوى الأبحاث والطب البيطري</span></h1>
+    <p class="lead">خلاصة موجزة لأبرز ما استجدّ في علوم الدواجن: من لقاحات إنفلونزا الطيور من الجيل الجديد وبدائل المضادات الحيوية، إلى العلاج بالعاثيات الموجَّه بالذكاء الاصطناعي والتربية الدقيقة وتقنيات ما قبل الفقس.</p>
+    <div class="stats">
+      <div class="stat"><b>٨</b><span>محاور بحثية رئيسية</span></div>
+      <div class="stat"><b>2026</b><span>أحدث المنشورات والمؤتمرات</span></div>
+      <div class="stat"><b>One&nbsp;Health</b><span>الإطار الحاكم للتوجّه العالمي</span></div>
+      <div class="stat"><b>AMR</b><span>محرّك أساسي للابتكار</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="intro">تشهد صناعة الدواجن تحوّلاً من نموذج علاجي تفاعلي إلى نموذج تنبّؤي دقيق يعتمد على البيانات. فيما يلي أبرز الاتجاهات التي رصدتها المؤتمرات والدوريات العلمية حتى منتصف عام 2026.</p>
+
+  <!-- 01 -->
+  <article class="entry">
+    <div class="idx">٠١<small>Avian Influenza</small></div>
+    <div>
+      <span class="tag">لقاحات · مناعة</span>
+      <h2>لقاحات إنفلونزا الطيور من الجيل الجديد</h2>
+      <p>لا يزال الفيروس عالي الإمراضية <strong>H5N1</strong> من العترة <strong>2.3.4.4b</strong> يمثّل أكبر تهديد للقطاع، خاصة بعد انتقاله غير المسبوق إلى أبقار الألبان عام 2024 وتسجيل إصابات بشرية بين العاملين المخالطين. أدّت الموجات المتتالية إلى إعدام أكثر من ١٦٦ مليون طائر تجاري في الولايات المتحدة منذ 2022.</p>
+      <p>تتّجه الأبحاث نحو منصّات لقاحات أسرع وأوسع تغطية، أبرزها لقاحات <strong>mRNA</strong> التي تستهدف عترتَي H5 وH7، إضافة إلى مناهج جديدة أظهرت حماية قوية في نماذج الفئران والأبقار وتُبشّر بتغطية أعرض للعترات.</p>
+      <ul class="points">
+        <li>منح هيئات رقابية تراخيص مشروطة للقاحات H5 محدَّثة لاستخدامها في الدواجن.</li>
+        <li>دول مثل فرنسا والصين تعتمد تحصين الدواجن، بينما يستمر الجدل حول موازنة التحصين مقابل الإعدام وقيود التجارة الدولية.</li>
+        <li>التحدّي الأكبر يبقى «الانحراف المستضدّي» المستمر الذي يفرض تحديثاً دورياً للعترات اللقاحية.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 02 -->
+  <article class="entry">
+    <div class="idx">٠٢<small>AMR</small></div>
+    <div>
+      <span class="tag">تغذية · دواء</span>
+      <h2>بدائل المضادات الحيوية ومواجهة مقاومة المضادات</h2>
+      <p>مع القيود المتزايدة على استخدام مضادات النمو الحيوية (AGPs) وتصاعد أزمة مقاومة المضادات (AMR)، تتوسّع منظومة البدائل الطبيعية بوصفها ركيزة لصحة الأمعاء والأداء الإنتاجي في آنٍ واحد.</p>
+      <p>الإجماع البحثي واضح: <strong>لا يوجد بديل مفرد</strong> قادر على استبدال المضادات الحيوية كلياً، بل التوليفات المدروسة بين هذه الفئات هي الأكثر فاعلية.</p>
+      <ul class="points">
+        <li>البروبيوتيك والبريبايوتيك والسينبيوتيك لتوازن الميكروبيوم المعوي.</li>
+        <li>الأحماض العضوية والإنزيمات والزيوت الأساسية والمركّبات النباتية (Phytogenics).</li>
+        <li>الببتيدات المضادة للميكروبات (AMPs) والأجسام المناعية من صفار البيض (IgY).</li>
+        <li>العاثيات (Bacteriophages) والجزيئات النانوية كخيارات صاعدة.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 03 -->
+  <article class="entry">
+    <div class="idx">٠٣<small>Phage + AI</small></div>
+    <div>
+      <span class="tag">ذكاء اصطناعي · علاج بيولوجي</span>
+      <h2>العلاج بالعاثيات موجَّهاً بالذكاء الاصطناعي</h2>
+      <p>يُقدّم العلاج بالعاثيات بديلاً نوعياً دقيقاً يستهدف بكتيريا بعينها دون الإضرار بالميكروبيوم المفيد. تاريخياً حدّت صعوبة التنبّؤ بالعائل على مستوى العترة من تطبيقه واسع النطاق — وهنا يدخل <strong>الذكاء الاصطناعي</strong> لحل هذه العقدة.</p>
+      <div class="callout">
+        <span class="k">اتجاه 2026</span>
+        <p>دراسات حديثة تقترح منظومة تجمع بين الذكاء الاصطناعي والعاثيات ضمن مقاربة «الصحة الواحدة» لتوقّع تطابق العاثية مع العترة الممرضة، وتحسين كفاءة العلاج وخفض الاعتماد على المضادات الحيوية.</p>
+      </div>
+      <ul class="points">
+        <li>توليفات العاثيات مع البروبيوتيك حسّنت معامل التحويل الغذائي وتنوّع الميكروبيوم.</li>
+        <li>أكثر البكتيريا استهدافاً في الدواجن: السالمونيلا، الإشريكية القولونية، والمطثية الحاطمة (C. perfringens).</li>
+        <li>بعض المنتجات القائمة على العاثيات باتت معتمدة تجارياً في أسواق مثل كندا.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 04 -->
+  <article class="entry">
+    <div class="idx">٠٤<small>PLF</small></div>
+    <div>
+      <span class="tag">تقنية · إدارة</span>
+      <h2>التربية الدقيقة والذكاء الاصطناعي</h2>
+      <p>تنتقل إدارة القطيع من ردّ الفعل إلى التنبّؤ عبر أدوات المراقبة اللحظية وتحليل البيانات، بما يتيح كشف المرض قبل ظهور أعراضه السريرية.</p>
+      <ul class="points">
+        <li>الانتقاء الوراثي المدعوم بالذكاء الاصطناعي لتحسين الصفات الإنتاجية والمناعية.</li>
+        <li>رصد سلوك الشرب كمؤشّر مبكّر للتنبّؤ باندلاع الأمراض.</li>
+        <li>صوامع أعلاف رقمية وأطر لدمج البيانات لرفع كفاءة الإنتاج.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 05 -->
+  <article class="entry">
+    <div class="idx">٠٥<small>In-ovo</small></div>
+    <div>
+      <span class="tag">مفرخات · رفاهية</span>
+      <h2>تقنيات ما قبل الفقس (In-ovo)</h2>
+      <p>تنقل المفرخات الحديثة قرارات الإدارة الحرجة إلى مرحلة الجنين، بما يعالج مشكلات الرفاهية وكفاءة البنية التحتية قبل الفقس.</p>
+      <p>الميزة السريرية الأبرز هي <strong>تسريع تطوّر المناعة المبكّرة</strong>، ما يمنح حماية فورية ويقلّل اعتماد المزرعة على المضادات الحيوية العلاجية.</p>
+      <ul class="points">
+        <li>التحصين داخل البيضة لبناء مناعة مبكّرة ضد المُمرضات الحقلية.</li>
+        <li>تحديد جنس الأجنة (in-ovo sexing) مع نقاش قائم حول جدواه الاقتصادية والرفاهية.</li>
+        <li>أنظمة تصوير بالرنين المغناطيسي لتحديد الجنس والخصوبة والتنميط الظاهري داخل البيضة.</li>
+        <li>الفقس داخل المزرعة لتقليل إجهاد النقل وتوفير الماء والغذاء فور الفقس.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 06 -->
+  <article class="entry">
+    <div class="idx">٠٦<small>Gene editing</small></div>
+    <div>
+      <span class="tag">وراثة · مناعة</span>
+      <h2>التعديل الجيني ومقاومة الأمراض</h2>
+      <p>يتقدّم البحث نحو قطعان مقاومة وراثياً للأمراض، مع حلول واعدة لمعالجة مشكلة «إسكات الجينات» التي كانت تعوق هذا المسار.</p>
+      <ul class="points">
+        <li>هندسة قطعان أكثر مقاومة للفيروسات عالية الإمراضية.</li>
+        <li>تغذية الدواجن بحشرات معدَّلة وراثياً تستهدف الفيروس وتتجاوز عوائق التحصين التقليدي.</li>
+        <li>منظومة CRISPR-Cas كأداة صاعدة في مواجهة مقاومة المضادات الحيوية.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 07 -->
+  <article class="entry">
+    <div class="idx">٠٧<small>Gut health</small></div>
+    <div>
+      <span class="tag">تغذية · صحة معوية</span>
+      <h2>صحة الأمعاء والميكروبيوم</h2>
+      <p>برزت صحة الأمعاء كمحور مركزي في المؤتمر العالمي للدواجن 2026 (تورنتو)، بوصفها مفتاح الأداء الإنتاجي ومقاومة الأمراض معاً.</p>
+      <ul class="points">
+        <li>استراتيجيات إضافات علفية طبيعية تعتمد على الدياتومات المنشَّطة والمركّبات الفينولية والبرونيوترينت.</li>
+        <li>تعزيز سلامة بطانة الأمعاء لتقليل التحديات الهضمية دون اللجوء إلى المضادات.</li>
+        <li>ربط متزايد بين توازن الميكروبيوم وكفاءة تحويل العلف والمناعة.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 08 -->
+  <article class="entry">
+    <div class="idx">٠٨<small>One Health</small></div>
+    <div>
+      <span class="tag">إطار عام · استدامة</span>
+      <h2>نهج الصحة الواحدة (One Health)</h2>
+      <p>يحكم هذا الإطار التوجّه العالمي في العقد 2025–2035، انطلاقاً من إدراك أنّ صحة الحيوان وصحة الإنسان وسلامة البيئة منظومة واحدة مترابطة.</p>
+      <div class="callout">
+        <span class="k">الصورة الكبرى</span>
+        <p>تكامل التقنيات داخل المزرعة (أنظمة ما قبل الفقس، الإسكان المتقدّم) مع إجراءات الأمان الحيوي الصارمة يؤسّس لسلسلة إمداد غذائية أكثر أماناً واستدامة، ويقلّل الاعتماد على المضادات الحيوية باعتباره مكسباً محورياً في معركة مقاومة المضادات.</p>
+      </div>
+    </div>
+  </article>
+
+  <div class="disclaimer">
+    <strong>تنويه:</strong> هذه الصفحة ملخّص علمي إعلامي يعكس اتجاهات منشورة حتى منتصف عام 2026، وليست إرشاداً علاجياً. تختلف التوصيات والتشريعات من دولة لأخرى، ويُرجى الرجوع دائماً إلى الطبيب البيطري المختص والمصادر الرسمية قبل اتخاذ أي قرار.
+  </div>
+</main>
+
+<section class="refs">
+  <div class="wrap">
+    <h3>مصادر ومراجع للاستزادة</h3>
+    <p class="sub">مؤتمرات ودوريات علمية رجعتُ إليها في إعداد هذا الملخّص (2025–2026).</p>
+    <div class="refgrid">
+      <a href="https://www.wattagnet.com/poultry-future/new-technologies/news/15828097/top-10-poultry-technology-trends-of-2026-so-far" target="_blank" rel="noopener"><b>Top poultry technology trends 2026</b><span>WATTPoultry.com</span></a>
+      <a href="https://avinews.com/en/next-gen-poultry-how-tech-and-tech-driven-nutrition-are-redefining-veterinary-medicine-2025-2035/amp/" target="_blank" rel="noopener"><b>Next-gen poultry: tech redefining vet medicine 2025–2035</b><span>aviNews</span></a>
+      <a href="https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2026.1829777/full" target="_blank" rel="noopener"><b>AI-driven phage therapy in veterinary medicine</b><span>Frontiers in Vet. Science · 2026</span></a>
+      <a href="https://www.feedandadditive.com/biovet-highlights-poultry-intestinal-health-advances-at-wpc-2026/" target="_blank" rel="noopener"><b>Poultry intestinal health advances — WPC 2026</b><span>Feed &amp; Additive · Toronto</span></a>
+      <a href="https://phys.org/news/2026-04-h5n1-vaccine-dairy-calves-mice.html" target="_blank" rel="noopener"><b>Promising H5N1 vaccine (mice &amp; cattle)</b><span>Univ. of Nebraska · Phys.org</span></a>
+      <a href="https://time.com/7203820/h5n1-new-bird-flu-vaccine-update/" target="_blank" rel="noopener"><b>Racing to develop a new bird-flu vaccine (mRNA)</b><span>TIME · 2026</span></a>
+      <a href="https://www.iapublishing.org/ojs/index.php/ias/article/view/20" target="_blank" rel="noopener"><b>Sustainable alternatives for poultry health</b><span>Insights in Animal Science</span></a>
+      <a href="https://avinews.com/en/vetconvergence-2026-vice-chancellors-conclave-charts-path-for-demand-driven-livestock-research-and-entrepreneurship/" target="_blank" rel="noopener"><b>VETCONVERGENCE 2026</b><span>aviNews</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  أُعدّت هذه الصفحة كملخّص علمي · التصميم والمحتوى للاستخدام التعليمي · منتصف 2026
+</footer>
+
+</body>
+</html>
